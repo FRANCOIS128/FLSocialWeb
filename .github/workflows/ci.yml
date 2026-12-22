@@ -70,6 +70,10 @@ jobs:
           trap 'docker stop "$container" >/dev/null' EXIT
           url=http://127.0.0.1:7860
           curl --retry 45 --retry-delay 2 --retry-all-errors --max-time 5 -fsS "$url/ready" -o /dev/null
+          curl -fsS "$url/api/v1/posts" | node -e '
+            const { items } = JSON.parse(require("fs").readFileSync(0))
+            const age = Date.now() - Date.parse(items[0].createdAt)
+            if (items.length !== 9 || !(age >= 0 && age < 30 * 60000)) process.exit(1)'
           curl -fsS "$url/login" | grep -F 'Public demo' >/dev/null
           test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/metrics")" = 404
           curl -fsS "$url/api/v1/auth/login" -H 'Content-Type: application/json' -H 'X-FLsocial: 1' \

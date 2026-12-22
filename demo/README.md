@@ -1,6 +1,8 @@
 # Disposable public demo
 
-The image runs the React client, API, Socket.IO, Sharp worker, PostgreSQL, Redis and MinIO in one container. It exposes one HTTP port. The database and storage services listen on loopback. Each boot creates a fresh database, private bucket and random credentials under a new temporary directory. Remove the container after use to discard all old files.
+The image runs the React client, API, Socket.IO, Sharp worker, PostgreSQL, Redis and MinIO in one container. It exposes one HTTP port. PostgreSQL accepts only a private Unix socket. Redis and MinIO listen on loopback. Each boot starts with a new working directory, private bucket and fresh application keys.
+
+The Docker build runs migrations and the local seed in a network-isolated stage. The running image unpacks a clean copy of that synthetic database and shifts the sample timestamps by the time since the build. Both stages use the same PostgreSQL binaries. Rebuild after changing the schema or seed. Remove the container after use to discard all old files.
 
 Use synthetic data only. The **demo** account with password **SocialDemo27** is shared. Visitors can read its messages, change its profile and end other demo sessions. For a two-person walkthrough, register two sample accounts in separate browser profiles. Do not enter personal data, reuse a real password or upload private photos.
 

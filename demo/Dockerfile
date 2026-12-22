@@ -23,7 +23,7 @@ COPY backend/src ./src
 RUN npm run build && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
 
 FROM chainguard/minio@sha256:bfa661bc333439608b9b8c84e97db9c9129345c03f200de971f75ab80f97f01b AS minio
-FROM node:22-bookworm-slim
+FROM node:22-bookworm-slim AS runtime
 WORKDIR /app
 RUN apt-get -o Acquire::Retries=4 update && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=4 install -y --no-install-recommends \
     postgresql-15 redis-server ca-certificates openssl tini \
@@ -33,9 +33,16 @@ COPY --from=api /app/node_modules ./node_modules
 COPY --from=api /app/dist ./dist
 COPY --from=api /app/prisma ./prisma
 COPY --from=api /app/prisma.config.ts /app/package.json ./
-COPY --from=web /app/dist ./public
-COPY demo/boot.sh demo/server.mjs ./
 USER 1000:1000
 ENV PATH="/usr/lib/postgresql/15/bin:${PATH}" PORT=7860
+
+FROM runtime AS template
+COPY demo/template.sh ./
+RUN --network=none bash template.sh
+
+FROM runtime
+COPY --from=template --chown=1000:1000 /tmp/demo-db.tar.gz ./
+COPY --from=web /app/dist ./public
+COPY demo/boot.sh demo/server.mjs ./
 EXPOSE 7860
 ENTRYPOINT ["/usr/bin/tini","--","bash","boot.sh"]

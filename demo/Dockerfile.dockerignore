@@ -19,6 +19,7 @@
 !backend/prisma/migrations
 !backend/prisma/migrations/**
 !demo
+!demo/template.sh
 !demo/boot.sh
 !demo/server.mjs
 **/.env*
