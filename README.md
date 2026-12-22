@@ -4,7 +4,9 @@ A photo and text sharing app built with React, Express and PostgreSQL. Browse a 
 
 [![Verify FLsocial](https://github.com/FRANCOIS128/FLSocialWeb/actions/workflows/ci.yml/badge.svg)](https://github.com/FRANCOIS128/FLSocialWeb/actions/workflows/ci.yml)
 
-[Run locally](#run-locally) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Test results](docs/results/) · [Performance lab](benchmarks/)
+**[Open the live demo](https://flsocial-2-demo.onrender.com/)** · [Run locally](#run-locally) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Test results](docs/results/) · [Performance lab](benchmarks/)
+
+Browse without an account or [sign in](https://flsocial-2-demo.onrender.com/login) with **demo** / **SocialDemo27**. The free instance can take a minute to wake up. This [shared demo](demo/) resets on restart. Use sample data only.
 
 ![FLsocial home feed with a photo taken near Mount Fuji, a composer and follow suggestions](docs/screenshots/home.png)
 
@@ -84,7 +86,7 @@ npm test
 npm run e2e
 ```
 
-The [local run](docs/results/) passed 25 Vitest and Supertest checks with 88.55% backend line coverage and three Playwright flows. [CI](.github/workflows/ci.yml) repeats the checks and builds the containers. To reproduce the benchmark with the original Git history and pnpm available, see the [lab instructions](benchmarks/README.md#reproduce).
+The [local run](docs/results/) passed 25 Vitest and Supertest checks with 88.55% backend line coverage and three Playwright flows. [GitHub Actions](https://github.com/FRANCOIS128/FLSocialWeb/actions/workflows/ci.yml) repeats the checks, builds the containers and verifies the public entry point. To reproduce the benchmark with the original Git history and pnpm available, see the [lab instructions](benchmarks/README.md#reproduce).
 
 ## Operating limits
 

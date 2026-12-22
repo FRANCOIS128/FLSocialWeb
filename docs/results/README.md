@@ -1,6 +1,14 @@
-# Local verification record
+# Verification record
 
-The final verification used Node 22.20.0 on an Apple M3 Pro, Docker Desktop with Linux ARM64 containers and the locally installed Chrome browser. No hosted database, production frontend or provider account was involved.
+## Hosted checks
+
+[GitHub Actions run 4](https://github.com/FRANCOIS128/FLSocialWeb/actions/runs/51120095420) passed on Ubuntu for [the demo build](https://github.com/FRANCOIS128/FLSocialWeb/commit/258e0700d5cc3d8adf027d3b8f51f6581e607d6a). It checked lint, types, both builds, migration of a populated test database, 25 backend tests, the API export, three Chromium flows and the Compose entry point. The smoke check retries while nginx starts.
+
+The [public demo](https://flsocial-2-demo.onrender.com/) runs the [disposable image](../../demo/) on Render. Chrome loaded nine sample posts and decoded photos at desktop and mobile widths. Sign-in, the inbox, a secure WebSocket connection, session restoration after reload and sign-out passed against the public URL. The readiness endpoint reported PostgreSQL and Redis ready. Upload and two-user messaging tests ran in isolated environments. No load test was run against the public service.
+
+## Local verification
+
+Local verification used Node 22.20.0 on an Apple M3 Pro, Docker Desktop with Linux ARM64 containers and the locally installed Chrome browser. No hosted database, production frontend or provider account was involved.
 
 | Check | Observed result |
 | --- | --- |
@@ -14,7 +22,7 @@ The final verification used Node 22.20.0 on an Apple M3 Pro, Docker Desktop with
 | Browser through nginx on localhost:8080 | 43 Swagger operations rendered. Guest feed, login, socket connection, reload, inbox and logout passed without page errors. |
 | Primary k6 run | All 58,341 operations passed the workload checks. See [measurements](../../benchmarks/results/summary.md). |
 
-[Console excerpts](tests.txt) include timings and per-file coverage. [Coverage JSON](coverage.json) uses repository-relative paths. CLI output is from the local run. The first development builds encountered npm metadata and optional native dependency failures. The final local Docker build used a warmed BuildKit cache populated with integrity-checked public npm packages. Neither a clean remote runner nor the deployment workflow has been executed.
+[Console excerpts](tests.txt) include timings and per-file coverage. [Coverage JSON](coverage.json) uses repository-relative paths. CLI output is from the local run. The first development builds encountered npm metadata and optional native dependency failures. The final local Docker build used a warmed BuildKit cache populated with integrity-checked public npm packages. The production deployment workflow was not invoked.
 
 The browser tests used the Vite proxy on port 5178 and the compiled API and worker on the host. The separate navigation check used the Docker-built SPA and nginx proxy. The measured load scenarios ran independently of both test databases. See [testing](../testing.md) for reproduction.
 
