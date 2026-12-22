@@ -20,3 +20,5 @@ Open [the feed](http://localhost:7860) and check [readiness](http://localhost:78
 Use Docker with the repository root as the build context, `demo/Dockerfile` as the Dockerfile and `/ready` as the health check. Terminate TLS at the platform proxy and enable WebSocket upgrades. The app uses `PORT` (default 7860) and reads its public origin from `RENDER_EXTERNAL_URL` or `SPACE_HOST`. For another provider set `DEMO_ORIGIN` to a single HTTPS origin without a trailing slash. Open the direct HTTPS link to avoid third-party cookie restrictions.
 
 Do not connect a production database, mount persistent storage, or add provider keys. API and worker share a single process in this image. A sleeping host may take time to restart and resets all activity. See the [production guide](../docs/deployment.md) for a separate, persistent installation.
+
+The [CI workflow](../.github/workflows/ci.yml) starts a local copy with the same 512 MiB limit and checks readiness, the login page, private metrics and the shared account. It never contacts the hosted demo.

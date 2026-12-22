@@ -57,3 +57,20 @@ jobs:
         run: |
           docker compose stop
           docker compose -f compose.test.yaml stop
+
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check the disposable demo under its memory limit
+        run: |
+          docker build -f demo/Dockerfile -t flsocial:demo .
+          container=$(docker run --rm -d --memory=512m -p 127.0.0.1:7860:7860 flsocial:demo)
+          trap 'docker stop "$container" >/dev/null' EXIT
+          url=http://127.0.0.1:7860
+          curl --retry 45 --retry-delay 2 --retry-all-errors --max-time 5 -fsS "$url/ready" -o /dev/null
+          curl -fsS "$url/login" | grep -F 'Public demo' >/dev/null
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/metrics")" = 404
+          curl -fsS "$url/api/v1/auth/login" -H 'Content-Type: application/json' -H 'X-FLsocial: 1' \
+            --data '{"username":"demo","password":"SocialDemo27"}' -o /dev/null
