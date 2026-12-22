@@ -6,7 +6,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci --include=optional --no-audit --
 COPY frontend/src ./src
 COPY frontend/public ./public
 COPY frontend/index.html frontend/tsconfig.json frontend/vite.config.ts ./
-RUN npm run build
+RUN VITE_DEMO_IMAGES=1 npm run build
 
 FROM node:22-bookworm-slim AS api
 WORKDIR /app
@@ -40,9 +40,14 @@ FROM runtime AS template
 COPY demo/template.sh ./
 RUN --network=none bash template.sh
 
+FROM api AS previews
+COPY --from=web /app/dist ./public
+COPY demo/images.mjs ./
+RUN --network=none node images.mjs
+
 FROM runtime
 COPY --from=template --chown=1000:1000 /tmp/demo-db.tar.gz ./
-COPY --from=web /app/dist ./public
+COPY --from=previews /app/public ./public
 COPY demo/boot.sh demo/server.mjs ./
 EXPOSE 7860
 ENTRYPOINT ["/usr/bin/tini","--","bash","boot.sh"]

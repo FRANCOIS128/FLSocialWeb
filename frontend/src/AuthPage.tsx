@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { authenticate, useAuth } from './api'
+import { preview } from './images'
 import { Brand } from './ui'
 
 export function AuthPage({ signup = false }: { signup?: boolean }) {
@@ -36,6 +37,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(schema) })
   const destination = state?.to ?? '/'
+  const photo = preview('/images/highline/highline_3.jpeg')
   if (auth) return <Navigate to={destination} replace />
   const submit = handleSubmit(async ({ username, password }) => {
     try {
@@ -46,7 +48,11 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
   })
   return (
     <main className="auth-page">
-      <div className="auth-photo" aria-hidden="true" />
+      <div
+        className="auth-photo"
+        aria-hidden="true"
+        style={photo ? { backgroundImage: 'url(' + photo.src + ')' } : undefined}
+      />
       <div className="flex items-center justify-center p-6">
         <form className="grid gap-5 w-full max-w-sm" onSubmit={submit} noValidate>
           <Brand />

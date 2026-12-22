@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowLeft, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { asset, useAuth } from './api'
+import { preview } from './images'
 import type { Page, User } from './types'
 
 export function showError(error: unknown) {
@@ -24,7 +25,12 @@ export function Avatar({ user, size = 44 }: { user: User; size?: number }) {
   return (
     <span className="avatar" style={{ width: size, height: size }}>
       {user.avatar && failed !== user.avatar ? (
-        <img src={asset(user.avatar)} alt="" loading="lazy" onError={() => setFailed(user.avatar)} />
+        <img
+          src={preview(user.avatar)?.src ?? asset(user.avatar)}
+          alt=""
+          loading="lazy"
+          onError={() => setFailed(user.avatar)}
+        />
       ) : (
         user.displayName.slice(0, 1).toUpperCase()
       )}

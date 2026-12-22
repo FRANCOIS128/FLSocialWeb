@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import { api, asset, invalidate, useAuth, useList } from './api'
 import { Avatar, Dialog, Stream, Time, showError, useRequireUser } from './ui'
 import { useImage } from './media'
+import { preview } from './images'
 import type { Post, User } from './types'
 
 export function Composer({ user, done }: { user: User; done?: () => void }) {
@@ -77,7 +78,15 @@ function useEdge(post: Post, kind: 'like' | 'bookmark') {
   return { active, disabled: action.isPending, click: () => requireUser() && action.mutate(!previous) }
 }
 
-export function PostCard({ post, detail = false }: { post: Post; detail?: boolean }) {
+export function PostCard({
+  post,
+  detail = false,
+  priority = detail,
+}: {
+  post: Post
+  detail?: boolean
+  priority?: boolean
+}) {
   const auth = useAuth()
   const navigate = useNavigate()
   const [mode, setMode] = useState<'menu' | 'edit' | 'delete' | 'photo'>()
@@ -106,6 +115,7 @@ export function PostCard({ post, detail = false }: { post: Post; detail?: boolea
     }
   }
   const { author, imageUrl, content } = post
+  const photo = imageUrl ? preview(imageUrl) : undefined
   const count = post.likeCount + Number(like.active) - Number(post.likedByMe)
   return (
     <article className="post">
@@ -133,7 +143,15 @@ export function PostCard({ post, detail = false }: { post: Post; detail?: boolea
       )}
       {imageUrl && (
         <button className="photo" aria-label="Enlarge image" onClick={() => setMode('photo')}>
-          <img loading="lazy" src={asset(imageUrl)} alt={'Photo by ' + author.displayName} />
+          <img
+            src={photo?.src ?? asset(imageUrl)}
+            width={photo?.width}
+            height={photo?.height}
+            style={photo ? undefined : { aspectRatio: 'auto 16 / 9' }}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
+            alt={'Photo by ' + author.displayName}
+          />
         </button>
       )}
       <div className="tools flex items-center gap-4 -mx-2">
@@ -234,9 +252,10 @@ export function PostCard({ post, detail = false }: { post: Post; detail?: boolea
 
 export function Posts({ path, empty }: { path: string; empty: string }) {
   const query = useList<Post>('posts', path)
+  const firstPhoto = query.data?.pages[0]?.items.find((post) => post.imageUrl)
   return (
     <Stream query={query} empty={empty}>
-      {(post) => <PostCard key={post.id} post={post} />}
+      {(post) => <PostCard key={post.id} post={post} priority={post === firstPhoto} />}
     </Stream>
   )
 }

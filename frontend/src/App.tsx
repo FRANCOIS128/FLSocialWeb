@@ -2,7 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Bell, Bookmark, House, Mail, Moon, Plus, Search, Settings2, Sun, UserRound } from 'lucide-react'
 import { Toaster } from 'sonner'
-import { asset, refresh, useAuth, useList } from './api'
+import { refresh, useAuth, useList } from './api'
+import { thumbnail } from './images'
 import { Avatar, Brand, Dialog, Empty, Failure, Heading, Identity, Skeleton } from './ui'
 import { AuthPage } from './AuthPage'
 import { Composer, Posts } from './Posts'
@@ -57,9 +58,7 @@ function Discover() {
               <Link to={'/posts/' + post.id} key={post.id}>
                 <img
                   loading="lazy"
-                  src={asset(
-                    post.imageUrl!.replace(/^(\/api\/v1\/media\/[^/]+)\/image$/, '$1/thumbnail'),
-                  )}
+                  src={thumbnail(post.imageUrl!)}
                   alt={'Post by ' + post.author.displayName}
                 />
               </Link>

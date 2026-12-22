@@ -4,6 +4,8 @@ The image runs the React client, API, Socket.IO, Sharp worker, PostgreSQL, Redis
 
 The Docker build runs migrations and the local seed in a network-isolated stage. The running image unpacks a clean copy of that synthetic database and shifts the sample timestamps by the time since the build. Both stages use the same PostgreSQL binaries. Rebuild after changing the schema or seed. Remove the container after use to discard all old files.
 
+The build also creates WebP previews for the bundled photos and avatars. The feed reserves their dimensions before loading. The full-size viewer still uses the originals, and visitor uploads follow the normal media pipeline.
+
 Use synthetic data only. The **demo** account with password **SocialDemo27** is shared. Visitors can read its messages, change its profile and end other demo sessions. For a two-person walkthrough, register two sample accounts in separate browser profiles. Do not enter personal data, reuse a real password or upload private photos.
 
 ## Try locally

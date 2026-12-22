@@ -75,6 +75,8 @@ jobs:
             const age = Date.now() - Date.parse(items[0].createdAt)
             if (items.length !== 9 || !(age >= 0 && age < 30 * 60000)) process.exit(1)'
           curl -fsS "$url/login" | grep -F 'Public demo' >/dev/null
+          curl -fsS "$url/images/post/post_10.feed.webp" -o "$RUNNER_TEMP/feed.webp"
+          test "$(wc -c < "$RUNNER_TEMP/feed.webp")" -lt 100000
           test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/metrics")" = 404
           curl -fsS "$url/api/v1/auth/login" -H 'Content-Type: application/json' -H 'X-FLsocial: 1' \
             --data '{"username":"demo","password":"SocialDemo27"}' -o /dev/null
