@@ -44,3 +44,25 @@ test('guest pagination is stable across a concurrent insert and writes require s
     }
   }
 })
+
+test('the guest feed starts before session restoration finishes and is reused', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname
+    if (path === '/api/v1/posts') requests.push(path)
+  })
+  let release!: () => void
+  const restoring = new Promise<void>((resolve) => { release = resolve })
+  await page.route('**/api/v1/auth/refresh', async (route) => {
+    await restoring
+    await route.continue()
+  })
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect.poll(() => requests.length, { timeout: 5000 }).toBe(1)
+  } finally {
+    release()
+  }
+  await expect(page.getByRole('article').first()).toBeVisible()
+  expect(requests).toHaveLength(1)
+})

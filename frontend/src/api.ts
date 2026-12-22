@@ -1,4 +1,4 @@
-import { QueryClient, useInfiniteQuery } from '@tanstack/react-query'
+import { infiniteQueryOptions, QueryClient, useInfiniteQuery } from '@tanstack/react-query'
 import { useSyncExternalStore } from 'react'
 import type { Auth, Page, User } from './types'
 
@@ -122,8 +122,8 @@ export async function api<T = unknown>(
   }
 }
 
-export function useList<T>(key: string, path: string, enabled = true) {
-  return useInfiniteQuery({
+function listOptions<T>(key: string, path: string) {
+  return infiniteQueryOptions({
     queryKey: [key, path],
     initialPageParam: '',
     queryFn: ({ pageParam }) => {
@@ -132,9 +132,21 @@ export function useList<T>(key: string, path: string, enabled = true) {
         : ''
       return api<Page<T>>(path + suffix)
     },
-    enabled,
     getNextPageParam: (page) => page.nextCursor,
   })
+}
+
+export function useList<T>(key: string, path: string, enabled = true) {
+  return useInfiniteQuery({ ...listOptions<T>(key, path), enabled })
+}
+
+// A visitor can request public data while the cookie refresh is in flight.
+// update() clears these anonymous queries before an authenticated view mounts.
+export function prefetchHome() {
+  if (auth || location.pathname !== '/') return
+  void cache.prefetchInfiniteQuery(listOptions('posts', '/posts'))
+  if (window.matchMedia('(min-width: 1021px)').matches)
+    void cache.prefetchInfiniteQuery(listOptions('people', '/users'))
 }
 
 export async function invalidate(...keys: string[]) {

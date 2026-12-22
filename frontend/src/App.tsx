@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Bell, Bookmark, House, Mail, Moon, Plus, Search, Settings2, Sun, UserRound } from 'lucide-react'
 import { Toaster } from 'sonner'
-import { refresh, useAuth, useList } from './api'
+import { prefetchHome, refresh, useAuth, useList } from './api'
 import { thumbnail } from './images'
 import { Avatar, Brand, Dialog, Empty, Failure, Heading, Identity, Skeleton } from './ui'
 import { AuthPage } from './AuthPage'
@@ -273,6 +273,7 @@ export function App() {
     localStorage.setItem('fl-theme', mode)
   }, [mode])
   useEffect(() => {
+    prefetchHome()
     refresh()
       .then(() => setReady(true))
       .catch(setError)
