@@ -5,6 +5,8 @@ import { Toaster } from 'sonner'
 import { prefetchHome, refresh, useAuth, useList } from './api'
 import { thumbnail } from './images'
 import { Avatar, Brand, Dialog, Empty, Failure, Heading, Identity, Skeleton } from './ui'
+import { DemoPreview } from './DemoPreview'
+import { waitForDemo } from './demoReady'
 import { AuthPage } from './AuthPage'
 import { Composer, Posts } from './Posts'
 import { Connections, PersonRow, ProfilePage, SearchBox, SearchPage } from './People'
@@ -12,6 +14,8 @@ import { Thread } from './Thread'
 import { ChatRoute, Inbox, Notifications, useLive } from './Inbox'
 import { Settings } from './Settings'
 import type { Person, Post } from './types'
+
+const splitDemo = import.meta.env.VITE_SPLIT_DEMO === '1'
 
 function Discover() {
   const { pathname } = useLocation()
@@ -273,13 +277,23 @@ export function App() {
     localStorage.setItem('fl-theme', mode)
   }, [mode])
   useEffect(() => {
-    prefetchHome()
-    refresh()
-      .then(() => setReady(true))
-      .catch(setError)
+    const controller = new AbortController()
+    async function start() {
+      if (splitDemo) await waitForDemo(controller.signal)
+      controller.signal.throwIfAborted()
+      const feed = prefetchHome()
+      await refresh()
+      if (splitDemo) await feed
+      if (!controller.signal.aborted) setReady(true)
+    }
+    start().catch((cause) => {
+      if (!controller.signal.aborted) setError(cause)
+    })
+    return () => controller.abort()
   }, [])
-  if (error) return <Failure error={error} retry={() => location.reload()} />
-  if (!ready)
+  const retry = () => location.reload()
+  if (!splitDemo && error) return <Failure error={error} retry={retry} />
+  if (!splitDemo && !ready)
     return (
       <div className="max-w-lg mx-auto">
         <Skeleton />
@@ -297,10 +311,28 @@ export function App() {
   )
   return (
     <>
+      {splitDemo && (
+        <aside className="demo-notice">
+          <strong>Public demo</strong> · <Link to="/login">Sign in</Link> with <b>demo</b> /{' '}
+          <b>SocialDemo27</b> · Use sample data only. Everything resets on restart.
+        </aside>
+      )}
       <Routes>
-        <Route path="/login" element={<AuthPage key="login" />} />
-        <Route path="/register" element={<AuthPage key="register" signup />} />
-        <Route path="/*" element={<Layout key={auth?.user.id ?? 'guest'} theme={theme} />} />
+        <Route path="/login" element={<AuthPage key="login" connecting={!ready} failed={!!error} />} />
+        <Route
+          path="/register"
+          element={<AuthPage key="register" signup connecting={!ready} failed={!!error} />}
+        />
+        <Route
+          path="/*"
+          element={
+            splitDemo && !ready ? (
+              <DemoPreview failed={!!error} retry={retry} />
+            ) : (
+              <Layout key={auth?.user.id ?? 'guest'} theme={theme} />
+            )
+          }
+        />
       </Routes>
       <Toaster position="top-center" theme={mode} />
     </>

@@ -144,9 +144,10 @@ export function useList<T>(key: string, path: string, enabled = true) {
 // update() clears these anonymous queries before an authenticated view mounts.
 export function prefetchHome() {
   if (auth || location.pathname !== '/') return
-  void cache.prefetchInfiniteQuery(listOptions('posts', '/posts'))
+  const feed = cache.prefetchInfiniteQuery(listOptions('posts', '/posts'))
   if (window.matchMedia('(min-width: 1021px)').matches)
     void cache.prefetchInfiniteQuery(listOptions('people', '/users'))
+  return feed
 }
 
 export async function invalidate(...keys: string[]) {

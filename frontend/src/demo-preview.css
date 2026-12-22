@@ -1,0 +1,26 @@
+.demo-preview .heading {
+  padding-block: 10px;
+}
+
+.demo-preview .post {
+  padding-bottom: 22px;
+}
+
+.demo-preview .photos button {
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 1;
+  background: var(--soft);
+  cursor: zoom-in;
+}
+
+.demo-notice {
+  padding: 6px 12px;
+  text-align: center;
+  background: var(--tint);
+  font-size: 13px;
+}
+
+.demo-notice a {
+  text-decoration: underline;
+}

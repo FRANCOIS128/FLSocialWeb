@@ -7,7 +7,15 @@ import { authenticate, useAuth } from './api'
 import { preview } from './images'
 import { Brand } from './ui'
 
-export function AuthPage({ signup = false }: { signup?: boolean }) {
+export function AuthPage({
+  signup = false,
+  connecting,
+  failed,
+}: {
+  signup?: boolean
+  connecting: boolean
+  failed: boolean
+}) {
   const auth = useAuth()
   const { state } = useLocation()
   const [error, setError] = useState('')
@@ -40,6 +48,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
   const photo = preview('/images/highline/highline_3.jpeg')
   if (auth) return <Navigate to={destination} replace />
   const submit = handleSubmit(async ({ username, password }) => {
+    if (connecting) return
     try {
       await authenticate(signup ? 'register' : 'login', { username, password })
     } catch (error) {
@@ -90,7 +99,17 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
             </label>
           )}
           {error && <p role="alert">{error}</p>}
-          <button className="primary" disabled={isSubmitting}>
+          {failed ? (
+            <p role="alert">
+              Couldn’t connect to the demo.{' '}
+              <button className="link" type="button" onClick={() => location.reload()}>
+                Try again
+              </button>
+            </p>
+          ) : connecting ? (
+            <p role="status">Connecting to the demo. You can fill in the form while you wait.</p>
+          ) : null}
+          <button className="primary" disabled={isSubmitting || connecting}>
             {isSubmitting ? 'Please wait…' : signup ? 'Create account' : 'Sign in'}
           </button>
           <p className="muted text-center">
