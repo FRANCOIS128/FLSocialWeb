@@ -6,6 +6,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci --include=optional --no-audit --
 COPY frontend/src ./src
 COPY frontend/public ./public
 COPY frontend/index.html frontend/tsconfig.json frontend/vite.config.ts ./
+ARG VITE_SPLIT_DEMO=0
 RUN VITE_DEMO_IMAGES=1 npm run build
 
 FROM node:22-bookworm-slim AS api
@@ -44,6 +45,11 @@ FROM api AS previews
 COPY --from=web /app/dist ./public
 COPY demo/images.mjs ./
 RUN --network=none node images.mjs
+
+# Export only static files and routing configuration, never the API image or its database.
+FROM scratch AS vercel
+COPY --from=previews /app/public /
+COPY demo/vercel.json /vercel.json
 
 FROM runtime
 COPY --from=template --chown=1000:1000 /tmp/demo-db.tar.gz ./

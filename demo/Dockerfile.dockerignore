@@ -20,6 +20,7 @@
 !backend/prisma/migrations/**
 !demo
 !demo/images.mjs
+!demo/vercel.json
 !demo/template.sh
 !demo/boot.sh
 !demo/server.mjs
