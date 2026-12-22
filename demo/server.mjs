@@ -53,6 +53,10 @@ const notice = `<aside style="padding:6px 12px;text-align:center;background:var(
 const html = (await readFile('public/index.html', 'utf8')).replace('<body>', '<body>' + notice)
 const spa = (_req, res) => res.set('Cache-Control', 'no-store').type('html').send(html)
 web.get('/index.html', spa)
+// Vite fingerprints assets. The bundled sample photos have stable names.
+// API responses and HTML never pass through these cache policies.
+web.use('/assets', express.static('public/assets', { immutable: true, maxAge: '1y', index: false, redirect: false }))
+web.use('/images', express.static('public/images', { maxAge: '1h', index: false, redirect: false }))
 web.use(express.static('public', { index: false, redirect: false }))
 web.get('/{*path}', (req, res) => req.accepts('html') && !req.path.includes('.') ? spa(req, res) : res.sendStatus(404))
 
