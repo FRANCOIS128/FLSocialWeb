@@ -1,6 +1,6 @@
 # Release and rollback guide
 
-This checkout has been exercised locally. It has not been deployed to Vercel, Render, Neon or AWS. No service plan, access policy, domain, credentials or hosted workflow run is assumed. Disable automatic publishing in any old integrations before pushing a future release. The original Render build ran a schema push.
+This guide covers a persistent production installation. Review and disable legacy deployment hooks before replacing the previous app. Its Render build used `prisma db push`, which the v2 Prisma config rejects. The Render blueprint is an opt-in example. Git-triggered Vercel deployments are disabled in `frontend/vercel.json` so a new client cannot automatically replace the old one before the matching API is ready.
 
 ## 1. Prepare a staging copy
 
@@ -41,7 +41,7 @@ npx prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schem
 | CACHE_ENABLED | true by default. Disable for a controlled diagnostic run. |
 | VITE_API_URL | Frontend build variable containing only the public HTTPS API origin |
 
-1. Create the `flsocial-production` environment group and review the [Render blueprint](../render.yaml). Confirm service pricing and network access before provisioning. The API uses the image default command and Render's PORT. The worker uses the same image with `node dist/worker.js`. A background service and persistent data stores may incur fees. No migration runs during image build.
+1. Create the `flsocial-production` environment group and review the [Render blueprint](../render.example.yaml). Confirm service pricing and network access before provisioning. The API uses the image default command and Render's PORT. The worker uses the same image with `node dist/worker.js`. A background service and persistent data stores may incur fees. No migration runs during image build.
 2. Start one API replica and the worker. Verify `/health`, `/ready`, a test upload, worker logs, Redis availability and an authenticated Socket.IO connection. [Render WebSockets](https://render.com/docs/websocket) should use the TLS endpoint. Multi-replica room delivery would need a shared adapter and a routing plan.
 3. Configure Vercel with root directory `frontend`, npm ci, build command `npm run build` and output `dist`. Set VITE_API_URL before building. [The Vite SPA rewrite](https://vercel.com/docs/frameworks/frontend/vite) is included in frontend/vercel.json. Keep all backend settings out of client variables.
 4. Prefer sibling HTTPS domains under one site. On separate provider domains use SameSite=None and Secure with exact credentialed CORS. Browser third-party cookie policies can still block session restoration. See [cookie attributes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie). Test in the browsers you support.
