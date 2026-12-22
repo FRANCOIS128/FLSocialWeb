@@ -41,8 +41,10 @@ jobs:
       - name: Build both images and check the public entry point
         run: |
           docker compose up --build -d
-          curl --retry 10 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8080/ >/dev/null
-          curl -fsS http://127.0.0.1:8080/api/v1/posts | node -e 'const {items}=JSON.parse(require("fs").readFileSync(0)); if(!items.length) process.exit(1)'
+          # Docker may accept a connection before nginx has bound its socket.
+          curl --retry 10 --retry-delay 2 --retry-all-errors --max-time 5 -fsS http://127.0.0.1:8080/ -o /dev/null
+          curl --retry 5 --retry-delay 2 --retry-all-errors --max-time 5 -fsS http://127.0.0.1:8080/api/v1/posts -o "$RUNNER_TEMP/posts.json"
+          node -e 'const {items}=JSON.parse(require("fs").readFileSync(0)); if(!items.length) process.exit(1)' < "$RUNNER_TEMP/posts.json"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
