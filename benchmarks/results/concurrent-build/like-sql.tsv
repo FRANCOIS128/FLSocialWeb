@@ -1,0 +1,12 @@
+calls	total_ms	avg_ms	rows	statement
+3185	591.811	0.186	3183	INSERT INTO "public"."Like" ("id","postId","userId","createdAt") VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING
+3183	563.087	0.177	3183	INSERT INTO "public"."Notification" ("id","userId","actorId","type","postId","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Notification"."id", "public"."Notification"."userId", "public"."Notification"."actorId", "public"."Notification"."type", "public"."Notification"."postId", "public"."Notification"."commentId", "public"."Notification"."readAt", "public"."Notification"."createdAt"
+6370	280.787	0.044	6370	SELECT COUNT(*) AS "_count$_all" FROM (SELECT "public"."Like"."id" FROM "public"."Like" WHERE "public"."Like"."postId" = $1 OFFSET $2) AS "sub"
+3185	152.134	0.048	3185	DELETE FROM "public"."Like" WHERE ("public"."Like"."postId" = $1 AND "public"."Like"."userId" = $2)
+6370	93.421	0.015	6370	SELECT "public"."Session"."id" FROM "public"."Session" WHERE ("public"."Session"."id" = $1 AND "public"."Session"."userId" = $2 AND "public"."Session"."revokedAt" IS NULL AND "public"."Session"."expiresAt" > $3) LIMIT $4 OFFSET $5
+3183	88.465	0.028	3183	SELECT "public"."Post"."id", "public"."Post"."authorId" FROM "public"."Post" WHERE ("public"."Post"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+3185	2.961	0.001	0	BEGIN
+3185	2.468	0.001	0	COMMIT
+1	0.842	0.842	1	INSERT INTO "public"."Session" ("id","userId","tokenHash","createdAt","expiresAt") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."Session"."id", "public"."Session"."userId", "public"."Session"."tokenHash", "public"."Session"."createdAt", "public"."Session"."expiresAt", "public"."Session"."revokedAt"
+1	0.138	0.138	1	SELECT "public"."User"."id", "public"."User"."username", "public"."User"."displayName", "public"."User"."avatar", "public"."User"."bio", "public"."User"."password" FROM "public"."User" WHERE ("public"."User"."username" = $1 AND $4=$5) LIMIT $2 OFFSET $3
+6	0.101	0.017	6	SELECT $1

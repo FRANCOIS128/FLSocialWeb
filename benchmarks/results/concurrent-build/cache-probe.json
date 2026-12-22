@@ -1,0 +1,769 @@
+{
+  "feed": {
+    "path": "/api/v1/posts?limit=50&feed=global",
+    "first": {
+      "ms": 93.20916699999998,
+      "hits": 0,
+      "misses": 1,
+      "queries": 1
+    },
+    "repeat": {
+      "ms": 14.503458999999992,
+      "hits": 1,
+      "misses": 0,
+      "queries": 0
+    }
+  },
+  "profiles": [
+    {
+      "path": "/api/v1/users/user_1",
+      "first": {
+        "ms": 21.538166999999987,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.633250000000004,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_2",
+      "first": {
+        "ms": 11.933166,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 8.647666999999984,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_3",
+      "first": {
+        "ms": 13.095708000000002,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 6.963624999999979,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_4",
+      "first": {
+        "ms": 13.188416000000018,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.699666999999977,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_5",
+      "first": {
+        "ms": 20.092084,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 6.525291999999979,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_6",
+      "first": {
+        "ms": 17.292750000000012,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 4.326208999999949,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_7",
+      "first": {
+        "ms": 19.754374999999982,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.561916999999994,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_8",
+      "first": {
+        "ms": 11.811624999999992,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 6.730374999999981,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_9",
+      "first": {
+        "ms": 16.80333300000001,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.24129099999999,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_10",
+      "first": {
+        "ms": 8.171333000000004,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 4.988292000000001,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_11",
+      "first": {
+        "ms": 17.101332999999954,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 7.032624999999996,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_12",
+      "first": {
+        "ms": 52.117542000000014,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 8.959124999999972,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_13",
+      "first": {
+        "ms": 18.681290999999987,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 7.240458000000103,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_14",
+      "first": {
+        "ms": 19.24350000000004,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 6.859207999999967,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_15",
+      "first": {
+        "ms": 11.254624999999919,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.495708000000036,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_16",
+      "first": {
+        "ms": 9.506792000000019,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.747165999999993,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_17",
+      "first": {
+        "ms": 10.233459000000039,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 10.269790999999941,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_18",
+      "first": {
+        "ms": 9.717041999999992,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.031041999999957,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_19",
+      "first": {
+        "ms": 8.399625000000015,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 3.918916999999965,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_20",
+      "first": {
+        "ms": 16.69575000000009,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 9.876041999999984,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_21",
+      "first": {
+        "ms": 18.22645799999998,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 11.997041999999965,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_22",
+      "first": {
+        "ms": 19.140416999999957,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 8.928915999999958,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_23",
+      "first": {
+        "ms": 22.109750000000076,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 6.984624999999937,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_24",
+      "first": {
+        "ms": 8.53329199999996,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.628832999999986,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_25",
+      "first": {
+        "ms": 11.71754199999998,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 4.867791000000011,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_26",
+      "first": {
+        "ms": 15.925666999999976,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.315374999999904,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_27",
+      "first": {
+        "ms": 10.42558299999996,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 6.7867089999999735,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_28",
+      "first": {
+        "ms": 22.309708,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 6.0248750000000655,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_29",
+      "first": {
+        "ms": 17.629249999999956,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 4.671666999999957,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_30",
+      "first": {
+        "ms": 8.295999999999935,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.732041999999865,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_31",
+      "first": {
+        "ms": 11.610834000000068,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 6.877499999999827,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_32",
+      "first": {
+        "ms": 12.668499999999995,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 7.033874999999853,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_33",
+      "first": {
+        "ms": 12.017291999999998,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 8.963958999999932,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_34",
+      "first": {
+        "ms": 32.00345800000014,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 4.430708999999979,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_35",
+      "first": {
+        "ms": 21.96616700000004,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 3.7215000000001055,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_36",
+      "first": {
+        "ms": 21.184584000000086,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 7.33729100000005,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_37",
+      "first": {
+        "ms": 14.351208000000042,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 4.593665999999985,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_38",
+      "first": {
+        "ms": 11.137874999999894,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.488790999999992,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_39",
+      "first": {
+        "ms": 14.048166000000037,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 6.288250000000062,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_40",
+      "first": {
+        "ms": 15.260084000000006,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 4.789082999999891,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_41",
+      "first": {
+        "ms": 23.74479199999996,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 8.559834000000137,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_42",
+      "first": {
+        "ms": 15.451209000000063,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 6.117582999999968,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_43",
+      "first": {
+        "ms": 13.266000000000076,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 10.71958399999994,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_44",
+      "first": {
+        "ms": 11.716374999999971,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 8.714666999999963,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_45",
+      "first": {
+        "ms": 9.882041999999956,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 5.609042000000045,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_46",
+      "first": {
+        "ms": 9.090666000000056,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 3.450832999999875,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_47",
+      "first": {
+        "ms": 9.22020899999984,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 4.200042000000167,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_48",
+      "first": {
+        "ms": 9.088250000000016,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 4.028290999999854,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_49",
+      "first": {
+        "ms": 24.052124999999933,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 24.929541999999856,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    },
+    {
+      "path": "/api/v1/users/user_50",
+      "first": {
+        "ms": 8.756208999999899,
+        "hits": 0,
+        "misses": 1,
+        "queries": 1
+      },
+      "repeat": {
+        "ms": 4.343665999999985,
+        "hits": 1,
+        "misses": 0,
+        "queries": 0
+      }
+    }
+  ]
+}

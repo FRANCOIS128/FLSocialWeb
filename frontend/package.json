@@ -1,23 +1,46 @@
 {
-  "name": "topsocial",
+  "name": "flsocial-web",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "vite": "^6.3.5"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
+    "dev": "vite --strictPort",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src tests *.ts --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "axios": "^1.17.0",
-    "gsap": "^3.15.0"
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@hookform/resolvers": "5.9.2",
+    "@tanstack/react-query": "5.108.9",
+    "lucide-react": "0.577.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
+    "react-router-dom": "7.18.8",
+    "socket.io-client": "4.8.4",
+    "sonner": "2.0.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "@vitejs/plugin-react": "5.2.0",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "@playwright/test": "1.66.1",
+    "prettier": "3.10.3",
+    "eslint": "9.39.5",
+    "@eslint/js": "9.39.5",
+    "typescript-eslint": "8.77.0",
+    "eslint-plugin-react-hooks": "5.2.0"
   }
 }

@@ -1,0 +1,76 @@
+name: flsocial
+x-api: &api
+  build: ./backend
+  image: flsocial-local-api:2
+  init: true
+  environment:
+    NODE_ENV: development
+    DATABASE_URL: postgresql://fl:local-demo-only@db:5432/flsocial_local?connection_limit=12
+    CORS_ORIGIN: http://localhost:8080,http://127.0.0.1:8080
+    TRUST_PROXY_HOPS: "1"
+    REDIS_URL: redis://redis:6379/0
+    S3_ENDPOINT: http://minio:9000
+    S3_BUCKET: flsocial-local
+    S3_ACCESS_KEY: fl-local
+    S3_SECRET_KEY: local-demo-only
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fl
+      POSTGRES_PASSWORD: local-demo-only
+      POSTGRES_DB: flsocial_local
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U fl -d flsocial_local"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server","--appendonly","yes","--maxmemory-policy","noeviction"]
+    volumes: ["redis:/data"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  minio:
+    image: chainguard/minio@sha256:bfa661bc333439608b9b8c84e97db9c9129345c03f200de971f75ab80f97f01b
+    command: ["server","/tmp/data"]
+    environment:
+      MINIO_ROOT_USER: fl-local
+      MINIO_ROOT_PASSWORD: local-demo-only
+    volumes: ["objects:/tmp"]
+  migrate:
+    <<: *api
+    command: ["sh","-c","npm run migrate && node dist/seed.js"]
+    depends_on:
+      db: {condition: service_healthy}
+  backend:
+    <<: *api
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:9090/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  worker:
+    <<: *api
+    command: ["node","dist/worker.js"]
+    restart: on-failure:5
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      minio: {condition: service_started}
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      backend: {condition: service_healthy}
+volumes:
+  postgres:
+  redis:
+  objects:

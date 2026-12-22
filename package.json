@@ -1,16 +1,23 @@
 {
   "name": "flsocial",
+  "version": "2.0.0",
   "private": true,
-  "version": "1.0.0",
-  "description": "FLsocial - social web app with login/register auth",
-  "scripts": {
-    "dev:frontend": "pnpm --dir frontend dev",
-    "dev:backend": "pnpm --dir backend dev",
-    "build:frontend": "pnpm --dir frontend build",
-    "install:all": "pnpm --dir frontend install && pnpm --dir backend install",
-    "db:push": "pnpm --dir backend exec prisma db push",
-    "db:seed": "pnpm --dir backend run seed",
-    "db:setup": "pnpm --dir backend exec prisma db push && pnpm --dir backend run seed"
+  "engines": {
+    "node": ">=22.14"
   },
-  "packageManager": "pnpm@10.17.1"
+  "scripts": {
+    "setup": "npm --prefix backend ci && npm --prefix backend run generate && npm --prefix frontend ci",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "lint": "npm --prefix backend run lint && npm --prefix frontend run lint",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test:infra": "docker compose -f compose.test.yaml up -d --wait && node scripts/local.mjs test-db && node scripts/local.mjs e2e-db",
+    "test:migration": "bash scripts/verify-upgrade.sh",
+    "test": "npm --prefix backend run coverage",
+    "test:e2e": "npm --prefix frontend run test:e2e",
+    "bench": "bash benchmarks/run.sh",
+    "e2e": "bash scripts/e2e.sh",
+    "api:export": "node --input-type=module -e \"import {specification} from './backend/dist/openapi.js'; import fs from 'node:fs'; fs.writeFileSync('docs/openapi.json',JSON.stringify(specification,null,2)+'\\n')\""
+  }
 }

@@ -1,128 +1,93 @@
-# FLsocial
+# FLsocial 2.0
 
-A full-stack social media web app — register, log in, publish posts, and like other people's posts in a real-time feed. Built from scratch with a vanilla-JS component frontend and an Express + Prisma + JWT backend.
+A photo and text sharing app built with React, Express and PostgreSQL. Browse a public feed, follow people, reply to a post or pick up a private conversation after reconnecting.
 
-![Tech](https://img.shields.io/badge/Frontend-Vite%20%2B%20Vanilla%20JS-646CFF)
-![Tech](https://img.shields.io/badge/Backend-Express%20%2B%20Prisma-3178C6)
-![Tech](https://img.shields.io/badge/Auth-JWT%20%2B%20bcrypt-orange)
-![DB](https://img.shields.io/badge/DB-PostgreSQL-blue)
+[![Verify FLsocial](https://github.com/FRANCOIS128/FLSocialWeb/actions/workflows/ci.yml/badge.svg)](https://github.com/FRANCOIS128/FLSocialWeb/actions/workflows/ci.yml)
 
-> **Live demo:** https://fl-social-web.vercel.app
-> **Demo account:** `demo` / `demo123`
->
-> _Note: the backend runs on a free tier and sleeps after inactivity — the first request may take ~50s to wake up._
+[Run locally](#run-locally) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Test results](docs/results/) · [Performance lab](benchmarks/)
 
-![FLsocial screenshot](./docs/screenshot.png)
+![FLsocial home feed with a photo taken near Mount Fuji, a composer and follow suggestions](docs/screenshots/home.png)
 
-## Features
+## Run locally
 
-- **Authentication** — register & log in; passwords hashed with bcrypt, never stored or transmitted in plain text.
-- **Persistent sessions** — JWT stored client-side; on refresh the app auto-restores the session via `GET /api/me`.
-- **Real posts** — create a post and it is persisted to the database; the feed is loaded from the backend (no mock data).
-- **Likes** — like / unlike any post; counts update optimistically and are persisted per-user (one like per user per post).
-- **Hardened backend** — Helmet security headers, rate limiting on auth routes, input validation, and centralized Prisma error handling.
-- **Responsive UI** — three-column social layout with collapsible side panels on narrow screens.
+From the repository root, with Docker and Compose v2 installed, run
 
-## Tech Stack
+```sh
+docker compose up --build
+```
 
-| Layer    | Technology                                            |
-| -------- | ----------------------------------------------------- |
-| Frontend | Vite, Vanilla JS (ES modules, class components), Axios, GSAP |
-| Backend  | Node.js, Express                                      |
-| Database | PostgreSQL via Prisma ORM (Neon)                      |
-| Auth     | JWT (`jsonwebtoken`) + bcrypt (`bcryptjs`)            |
-| Security | Helmet, express-rate-limit                            |
+Open [localhost:8080](http://localhost:8080). Sign in as **demo** with **SocialDemo27**, or register two accounts in different browser profiles to try messaging. The local stack includes a private MinIO bucket and synthetic accounts. Only an empty local database is seeded. No cloud account or private environment file is needed. Use `docker compose stop` to retain your data.
+
+[Swagger UI](http://localhost:8080/api/docs/) exposes the versioned API. The [OpenAPI document](docs/openapi.json) is also available offline.
+
+## What changed
+
+| Area | Original app | FLsocial 2.0 |
+| --- | --- | --- |
+| Feed | Latest 50 posts, every liker ID loaded | Global and following feeds, search, profile timelines, keyset pagination and page-scoped counts |
+| Interactions | Text posts and a like toggle | Editable image posts, threaded replies, idempotent likes, follows, private bookmarks and activity notifications |
+| Accounts | Bearer token in local storage | In-memory access token, rotating HttpOnly cookie, session list, per-device revocation and editable profiles |
+| Messages | Static sidebar | Private conversations with persisted history, Socket.IO updates and unread counts |
+| Images | Bundled examples | Validated uploads, Sharp WebP derivatives, background retries and orphan cleanup |
+| Engineering | Schema push and a connection check | Additive migrations, isolated tests, query plans, k6 workloads, Compose and GitHub Actions |
+
+<p>
+  <img src="docs/screenshots/mobile.png" alt="Mobile dark mode feed" width="22%">
+  <img src="docs/screenshots/profile.png" alt="Profile timeline with follower links" width="73%">
+</p>
 
 ## Architecture
 
-```
-FLSocialWeb/
-├── frontend/                 # Vite + vanilla JS
-│   ├── index.html
-│   ├── index.js              # App bootstrap (builds layout, inits auth)
-│   └── src/
-│       ├── js/
-│       │   ├── api.js        # Axios instance + token injection + API calls
-│       │   ├── feed.js       # Load feed, submit posts, apply current user
-│       │   ├── auth/         # Login / register / session-restore logic
-│       │   ├── components/   # Profile, sidebar, feed cards, etc.
-│       │   └── utils.js      # timeAgo / escapeHtml helpers
-│       └── css/
-└── backend/                  # Express + Prisma + JWT
-    ├── index.js              # Server entry, middleware & routes (port 9090)
-    ├── prisma/schema.prisma  # User / Post / Like models
-    └── src/
-        ├── api/              # login, register, me, posts
-        ├── utils/            # auth middleware, token, hashing, validation
-        ├── lib/prisma.js     # Prisma client singleton
-        └── seed.js           # Demo users + posts
+```mermaid
+flowchart LR
+  Client[React and TanStack Query] -->|HTTP and Socket.IO| Proxy[nginx]
+  Proxy --> API[Express modular monolith]
+  API -->|Prisma and parameterized SQL| DB[(PostgreSQL)]
+  API -->|Public cache and BullMQ jobs| R[(Redis)]
+  API -->|Private originals| S[(S3 or MinIO)]
+  R --> W[Sharp worker]
+  W -->|WebP and thumbnails| S
+  W -->|Job state| DB
 ```
 
-**Request flow:** Frontend (`api.js`) attaches `Authorization: Bearer <jwt>` → Express route → `requireAuth` / `optionalAuth` middleware verifies the token and sets `req.user` → controller talks to the DB via Prisma → JSON response.
+- **Client** uses strict TypeScript, Vite, Tailwind CSS, React Router, React Hook Form and Zod. Optimistic controls display pending changes and restore confirmed state on failure.
+- **API** uses Express 5, Prisma 6 and PostgreSQL. A conditional update rotates refresh tokens. Unique constraints decide which concurrent write creates a relationship and its notification.
+- **Delivery** uses Socket.IO to signal changes. The browser fetches authorised records after reconnecting. BullMQ keeps image conversion outside request handling. The API and worker share one backend image.
 
-## API Reference
+See the [data model, authentication flow and cache policy](docs/architecture.md) and [image and message lifecycles](docs/async.md).
 
-| Method | Endpoint               | Auth      | Description                          |
-| ------ | ---------------------- | --------- | ------------------------------------ |
-| POST   | `/api/register`        | –         | Create an account                    |
-| POST   | `/api/login`           | –         | Log in, returns a JWT + user         |
-| GET    | `/api/me`              | required  | Current user (used for auto-login)   |
-| GET    | `/api/posts`           | optional  | Feed (adds `likedByMe` when logged in) |
-| POST   | `/api/posts`           | required  | Create a post                        |
-| POST   | `/api/posts/:id/like`  | required  | Toggle like on a post                |
-| GET    | `/health`              | –         | Health check                         |
+## Measured performance
 
-## Getting Started
+The local k6 experiment used four virtual users for 15 seconds per case. Each anonymous request returned 50 posts. The fixture held 10,000 users, 100,000 posts and 500,000 likes. The v2 stages added 100,000 comments and 100,000 follows.
 
-Create the env files from the templates and install dependencies:
+| Anonymous feed | p95 latency | Requests/s | PostgreSQL execution ms/request |
+| --- | ---: | ---: | ---: |
+| Original | 215.53 ms | 26.86 | 133.443 |
+| Revised query before new indexes | 451.42 ms | 11.25 | 343.739 |
+| Revised query with indexes | 16.71 ms | 414.72 | 1.666 |
+| Indexed with warm Redis | 16.54 ms | 453.55 | 0.000 |
 
-```bash
-cp frontend/.env.example frontend/.env
-cp backend/.env.example backend/.env
-# Set DATABASE_URL in backend/.env to a PostgreSQL connection string
-# (a free Neon database works for both local dev and production)
+The first rewrite was slower. PostgreSQL scanned 100,000 comments for each candidate post. The composite index changed those scans to bounded lookups. Redis had little effect on p95 in this trial, but served all 6,806 repeated reads without a feed query. The authenticated mixed workload reached 282.61 operations/s at 30.47 ms p95.
 
-pnpm install:all
-pnpm db:setup        # push the schema to the DB + seed demo data
+The [full comparison](benchmarks/README.md) includes the original pre-upgrade measurements, a competing-build run, query plans, resource samples and the [raw results](benchmarks/results/). These short trials ran on a shared development machine. They do not establish production capacity.
+
+## Verification
+
+Use Node 22.20, npm and Docker. These commands start isolated test infrastructure, rehearse an upgrade from a populated database and run the application tests.
+
+```sh
+npm run setup
+npm run lint && npm run typecheck && npm run build
+npm run test:infra && npm run test:migration
+npm test
+(cd frontend && npx playwright install chromium)
+npm run e2e
 ```
 
-Start the backend and frontend in two terminals:
+The [local run](docs/results/) passed 25 Vitest and Supertest checks with 88.55% backend line coverage and three Playwright flows. [CI](.github/workflows/ci.yml) repeats the checks and builds the containers. To reproduce the benchmark with the original Git history and pnpm available, see the [lab instructions](benchmarks/README.md#reproduce).
 
-```bash
-pnpm dev:backend     # Backend at http://localhost:9090
-pnpm dev:frontend    # Frontend at http://localhost:5173
-```
+## Operating limits
 
-Open http://localhost:5173 and log in with `demo` / `demo123`, or register a new account.
+The reference deployment uses one Socket.IO gateway and a per-process sign-in limiter. Search is a literal substring scan. Public cache invalidation is best effort during a Redis outage. A crash between writing an original and enqueueing its job can leave a pending upload for cleanup. The project does not include a hosted availability target or a moderation service.
 
-## Security Notes
-
-- Passwords are hashed with bcrypt; the configurable cost factor lives in `SALT_ROUNDS`.
-- JWTs carry **only** a user id and username — never the password or its hash.
-- Protected routes are guarded by a `requireAuth` middleware; the public feed uses `optionalAuth` to personalize results without requiring a login.
-- Auth routes are rate-limited and all credentials are validated server-side.
-- User-generated content is HTML-escaped on render to mitigate XSS.
-
-## Deployment
-
-Deployed for free with **Neon** (PostgreSQL) + **Render** (backend) + **Vercel** (frontend).
-
-**1. Database — Neon**
-- Create a free project at [neon.tech](https://neon.tech) and copy the connection string (with `?sslmode=require`).
-
-**2. Backend — Render**
-- New → Blueprint, point it at this repo (a `render.yaml` is included), or create a Web Service manually with:
-  - Root directory: `backend`
-  - Build: `npm install && npx prisma generate && npx prisma db push`
-  - Start: `node index.js`
-- Set env vars: `DATABASE_URL` (Neon string), `ACCESS_TOKEN_SECRET` (random), `CORS_ORIGIN` (your Vercel URL).
-- Optionally run `pnpm seed` once from the Render shell to load demo data.
-
-**3. Frontend — Vercel**
-- New Project → import this repo, set **Root Directory** to `frontend`.
-- Env vars: `VITE_BACKEND_PATH` = your Render backend URL, `VITE_LOGIN_TOKEN` = any key name (e.g. `login_token`).
-- Deploy, then put the live URL at the top of this README and in Render's `CORS_ORIGIN`.
-
-## Possible Next Steps
-
-Comments, follow/friend system, real-time messaging (WebSocket), image uploads, and dark-mode theming.
+[Development and tests](docs/testing.md) · [Staging, migration and rollback](docs/deployment.md) · [Upgrade plan](UPGRADE_PLAN.md)

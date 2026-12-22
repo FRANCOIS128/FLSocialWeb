@@ -1,0 +1,11 @@
+BEGIN
+CREATE EXTENSION
+INSERT 0 10000
+INSERT 0 100000
+INSERT 0 500000
+COMMIT
+VACUUM
+ users | posts  | likes
+-------+--------+--------
+ 10000 | 100000 | 500000
+(1 row)

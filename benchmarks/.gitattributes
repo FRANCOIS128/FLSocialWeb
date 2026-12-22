@@ -1,0 +1,4 @@
+# Collapse machine-generated measurements in GitHub diffs. Keep analysis and summaries visible.
+results/**/*.json linguist-generated=true
+results/**/*.txt linguist-generated=true
+results/**/*.tsv linguist-generated=true

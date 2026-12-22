@@ -4,3 +4,12 @@ dist/
 .DS_Store
 *.db
 .env
+
+.env.*
+!.env.example
+.local/
+coverage/
+test-results/
+playwright-report/
+output/
+*.tsbuildinfo

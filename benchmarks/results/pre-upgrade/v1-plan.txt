@@ -1,0 +1,34 @@
+                                                                                           QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=32364.78..32370.53 rows=50 width=100) (actual time=123.895..125.981 rows=50 loops=1)
+   Buffers: shared hit=8365
+   ->  Gather Merge  (cost=32364.78..39129.54 rows=58824 width=100) (actual time=123.894..125.977 rows=50 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=8365
+         ->  Sort  (cost=31364.77..31511.83 rows=58824 width=100) (actual time=122.571..122.574 rows=50 loops=2)
+               Sort Key: p."createdAt" DESC
+               Sort Method: top-N heapsort  Memory: 38kB
+               Buffers: shared hit=8365
+               Worker 0:  Sort Method: top-N heapsort  Memory: 38kB
+               ->  Hash Left Join  (cost=27436.02..29410.67 rows=58824 width=100) (actual time=101.461..116.176 rows=50000 loops=2)
+                     Hash Cond: (p.id = l."postId")
+                     Buffers: shared hit=8329
+                     ->  Parallel Seq Scan on "Post" p  (cost=0.00..1820.24 rows=58824 width=92) (actual time=0.011..4.957 rows=50000 loops=2)
+                           Buffers: shared hit=1232
+                     ->  Hash  (cost=26205.40..26205.40 rows=98449 width=18) (actual time=101.118..101.119 rows=100000 loops=2)
+                           Buckets: 131072  Batches: 1  Memory Usage: 5994kB
+                           Buffers: shared hit=7083
+                           ->  Subquery Scan on l  (cost=0.42..26205.40 rows=98449 width=18) (actual time=0.071..85.255 rows=100000 loops=2)
+                                 Buffers: shared hit=7083
+                                 ->  GroupAggregate  (cost=0.42..25220.91 rows=98449 width=18) (actual time=0.071..80.251 rows=100000 loops=2)
+                                       Group Key: "Like"."postId"
+                                       Buffers: shared hit=7083
+                                       ->  Index Only Scan using "Like_postId_userId_key" on "Like"  (cost=0.42..21736.42 rows=500000 width=10) (actual time=0.064..46.083 rows=500000 loops=2)
+                                             Heap Fetches: 0
+                                             Buffers: shared hit=7083
+ Planning:
+   Buffers: shared hit=178
+ Planning Time: 0.839 ms
+ Execution Time: 126.583 ms
+(31 rows)

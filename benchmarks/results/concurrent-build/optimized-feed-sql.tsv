@@ -1,0 +1,3 @@
+calls	total_ms	avg_ms	rows	statement
+129	58802.562	455.834	6579	SELECT p.id,p.content,p."imageUrl",p."createdAt",p."updatedAt", json_build_object($2,u.id,$3,u.username,$4,u."displayName",$5,u.avatar,$6,u.bio) AS author, (SELECT count(*)::int FROM "Like" l WHERE l."postId"=p.id) AS "likeCount", (SELECT count(*)::int FROM "Comment" c WHERE c."postId"=p.id) AS "commentCount", $7 AS "likedByMe", $8 AS "bookmarkedByMe" FROM (SELECT * FROM "Post" ORDER BY "createdAt" DESC,id DESC LIMIT $1) p JOIN "User" u ON u.id=p."authorId" ORDER BY p."createdAt" DESC,p.id DESC
+1	0.003	0.003	1	SELECT $1

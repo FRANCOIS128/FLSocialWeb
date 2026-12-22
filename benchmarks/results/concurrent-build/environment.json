@@ -1,0 +1,30 @@
+{
+  "node": "v22.20.0",
+  "host": [
+    "darwin",
+    "arm64",
+    "25.6.0",
+    "Apple M3 Pro"
+  ],
+  "logicalProcessors": 12,
+  "memoryBytes": 19327352832,
+  "docker": "27.5.1",
+  "dockerCpuAndMemoryBytes": "8 4109344768",
+  "postgres": "postgres (PostgreSQL) 16.16",
+  "redis": "Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=6d565d4e3893fa59",
+  "k6": "k6 v1.4.2+dirty (commit/5b725e8a6a-dirty, go1.25.3, linux/arm64)",
+  "images": [
+    "postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+    "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "grafana/k6@sha256:3656673de3f30424e8ebcfa46acd9558d83b6a43612d0f668ffeac953950c6c7"
+  ],
+  "sha256": {
+    "../backend/package-lock.json": "a9e93b3637c068148b64c626a0a3404c35287b44b9d4f94ebd59832f3b05fddf",
+    "../backend/dist/server.js": "4432c28b67ce957bf3f1f5a5683696c0db18349c3f8a9fa1cf747c881aaa81fc",
+    "../backend/dist/social/feed.js": "0b001f2002a213b8a6d19d61e21b33341a9fb5b285a5bbc62568bdcd2c6cc060",
+    "load.js": "5e020cdf600e388745c57c0fc1f6c76b0b12ee7249dc7e298240c2be7ae1b42e",
+    "seed.sql": "ee2b0b3d19cdcd2a9bdd1b2fa00cee18dfb30a23750e79c606416aac3c50c011",
+    "social.sql": "3d8a24ab61a58b0635a8ca77a2efa44b6fe3960da6e24416e539872fc376ecba",
+    "plans.sql": "9bec5f16a6593a29977317a2d71c773c755b328e8e7c2998a4f8006d8346fe12"
+  }
+}

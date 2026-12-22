@@ -1,0 +1,35 @@
+name: Request a manual deployment
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Service to deploy from its configured branch
+        type: choice
+        options: [api, worker, web]
+        required: true
+      verified_commit:
+        description: Full main commit after CI, migration and environment review
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.verified_commit == github.sha
+    environment: production
+    concurrency: flsocial-production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify main still points to the approved revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Trigger only the selected provider hook
+        env:
+          DEPLOY_HOOK: ${{ inputs.target == 'web' && secrets.VERCEL_WEB_HOOK || inputs.target == 'worker' && secrets.RENDER_WORKER_HOOK || inputs.target == 'api' && secrets.RENDER_API_HOOK || '' }}
+        run: |
+          case "$DEPLOY_HOOK" in
+            https://api.render.com/*|https://api.vercel.com/*) ;;
+            *) echo "Set the provider hook in the protected environment"; exit 1 ;;
+          esac
+          curl --silent --fail --max-time 30 --request POST --output /dev/null "$DEPLOY_HOOK"

@@ -1,0 +1,15 @@
+2026-12-22T16:39:27Z node   3.0 144576
+flbench-v1 16.88% 242.9MiB / 3.827GiB
+flbench-redis 1.10% 5.555MiB / 3.827GiB
+2026-12-22T16:39:30Z node  69.2 140720
+flbench-v1 21.04% 243MiB / 3.827GiB
+flbench-redis 1.59% 5.555MiB / 3.827GiB
+2026-12-22T16:39:34Z node  52.9 119424
+flbench-v1 23.81% 243.1MiB / 3.827GiB
+flbench-redis 1.28% 5.555MiB / 3.827GiB
+2026-12-22T16:39:38Z node  64.6 130864
+flbench-v1 36.94% 243.6MiB / 3.827GiB
+flbench-redis 0.48% 5.555MiB / 3.827GiB
+2026-12-22T16:39:42Z node  70.1 145408
+flbench-v1 27.07% 243.9MiB / 3.827GiB
+flbench-redis 0.35% 5.555MiB / 3.827GiB

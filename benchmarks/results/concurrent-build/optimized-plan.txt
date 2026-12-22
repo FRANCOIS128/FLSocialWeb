@@ -1,0 +1,176 @@
+Global feed (one lookahead row)
+                                                                            QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.79..127028.69 rows=51 width=133) (actual time=373.510..1434.927 rows=51 loops=1)
+   Buffers: shared hit=63303 read=3
+   ->  Limit  (cost=0.49..5.98 rows=51 width=132) (actual time=234.527..234.743 rows=51 loops=1)
+         Buffers: shared hit=14
+         ->  Incremental Sort  (cost=0.49..10769.42 rows=100000 width=132) (actual time=0.755..0.934 rows=51 loops=1)
+               Sort Key: "Post"."createdAt" DESC, "Post".id DESC
+               Presorted Key: "Post"."createdAt"
+               Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 29kB  Peak Memory: 29kB
+               Buffers: shared hit=14
+               ->  Index Scan Backward using "Post_createdAt_idx" on "Post"  (cost=0.42..6269.42 rows=100000 width=132) (actual time=0.484..0.566 rows=52 loops=1)
+                     Buffers: shared hit=5
+   ->  Memoize  (cost=0.30..6.98 rows=1 width=89) (actual time=1.176..1.176 rows=1 loops=51)
+         Cache Key: "Post"."authorId"
+         Cache Mode: logical
+         Hits: 0  Misses: 51  Evictions: 0  Overflows: 0  Memory Usage: 10kB
+         Buffers: shared hit=153
+         ->  Index Scan using "User_pkey" on "User" u  (cost=0.29..6.97 rows=1 width=89) (actual time=1.128..1.128 rows=1 loops=51)
+               Index Cond: (id = "Post"."authorId")
+               Buffers: shared hit=153
+   SubPlan 1
+     ->  Aggregate  (cost=4.52..4.54 rows=1 width=4) (actual time=0.217..0.217 rows=1 loops=51)
+           Buffers: shared hit=151 read=3
+           ->  Index Only Scan using "Like_postId_userId_key" on "Like" l  (cost=0.42..4.51 rows=5 width=0) (actual time=0.205..0.207 rows=5 loops=51)
+                 Index Cond: ("postId" = "Post".id)
+                 Heap Fetches: 0
+                 Buffers: shared hit=151 read=3
+   SubPlan 2
+     ->  Aggregate  (cost=2485.25..2485.26 rows=1 width=4) (actual time=21.976..21.976 rows=1 loops=51)
+           Buffers: shared hit=62985
+           ->  Seq Scan on "Comment" c  (cost=0.00..2485.00 rows=100 width=0) (actual time=0.274..21.830 rows=100 loops=51)
+                 Filter: ("postId" = "Post".id)
+                 Rows Removed by Filter: 99900
+                 Buffers: shared hit=62985
+ Planning:
+   Buffers: shared hit=274
+ Planning Time: 5.185 ms
+ JIT:
+   Functions: 26
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 3.403 ms, Inlining 0.000 ms, Optimization 30.268 ms, Emission 203.707 ms, Total 237.378 ms
+ Execution Time: 2049.634 ms
+(41 rows)
+
+Control: v1 data only, revised query without comments
+                                                                            QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.79..275.46 rows=50 width=120) (actual time=0.238..1.680 rows=50 loops=1)
+   Buffers: shared hit=306
+   ->  Limit  (cost=0.49..5.87 rows=50 width=132) (actual time=0.086..0.127 rows=50 loops=1)
+         Buffers: shared hit=5
+         ->  Incremental Sort  (cost=0.49..10769.42 rows=100000 width=132) (actual time=0.085..0.119 rows=50 loops=1)
+               Sort Key: "Post"."createdAt" DESC, "Post".id DESC
+               Presorted Key: "Post"."createdAt"
+               Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 29kB  Peak Memory: 29kB
+               Buffers: shared hit=5
+               ->  Index Scan Backward using "Post_createdAt_idx" on "Post"  (cost=0.42..6269.42 rows=100000 width=132) (actual time=0.045..0.068 rows=51 loops=1)
+                     Buffers: shared hit=5
+   ->  Memoize  (cost=0.30..6.95 rows=1 width=61) (actual time=0.015..0.015 rows=1 loops=50)
+         Cache Key: "Post"."authorId"
+         Cache Mode: logical
+         Hits: 0  Misses: 50  Evictions: 0  Overflows: 0  Memory Usage: 9kB
+         Buffers: shared hit=150
+         ->  Index Scan using "User_pkey" on "User" u  (cost=0.29..6.94 rows=1 width=61) (actual time=0.012..0.012 rows=1 loops=50)
+               Index Cond: (id = "Post"."authorId")
+               Buffers: shared hit=150
+   SubPlan 1
+     ->  Aggregate  (cost=4.52..4.54 rows=1 width=4) (actual time=0.010..0.010 rows=1 loops=50)
+           Buffers: shared hit=151
+           ->  Index Only Scan using "Like_postId_userId_key" on "Like" l  (cost=0.42..4.51 rows=5 width=0) (actual time=0.008..0.008 rows=5 loops=50)
+                 Index Cond: ("postId" = "Post".id)
+                 Heap Fetches: 0
+                 Buffers: shared hit=151
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 1.779 ms
+ Execution Time: 1.840 ms
+(30 rows)
+
+Comment page
+                                                       QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2488.32..2488.45 rows=51 width=101) (actual time=8.620..8.625 rows=51 loops=1)
+   Buffers: shared hit=1235
+   ->  Sort  (cost=2488.32..2488.57 rows=100 width=101) (actual time=8.618..8.620 rows=51 loops=1)
+         Sort Key: "createdAt" DESC, id DESC
+         Sort Method: quicksort  Memory: 38kB
+         Buffers: shared hit=1235
+         ->  Seq Scan on "Comment"  (cost=0.00..2485.00 rows=100 width=101) (actual time=0.066..8.507 rows=100 loops=1)
+               Filter: ("postId" = 'post_100000'::text)
+               Rows Removed by Filter: 99900
+               Buffers: shared hit=1235
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 1.264 ms
+ Execution Time: 8.668 ms
+(14 rows)
+
+Profile post page
+                                                      QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3812.17..3812.19 rows=10 width=132) (actual time=279.622..279.624 rows=10 loops=1)
+   Buffers: shared hit=1343 read=1219 written=48
+   ->  Sort  (cost=3812.17..3812.19 rows=10 width=132) (actual time=279.621..279.622 rows=10 loops=1)
+         Sort Key: "createdAt" DESC, id DESC
+         Sort Method: quicksort  Memory: 26kB
+         Buffers: shared hit=1343 read=1219 written=48
+         ->  Seq Scan on "Post"  (cost=0.00..3812.00 rows=10 width=132) (actual time=225.680..279.551 rows=10 loops=1)
+               Filter: ("authorId" = 'user_1'::text)
+               Rows Removed by Filter: 99990
+               Buffers: shared hit=1343 read=1219 written=48
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.216 ms
+ Execution Time: 279.682 ms
+(14 rows)
+
+Following feed candidate selection
+                                                                      QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3832.66..3832.79 rows=51 width=132) (actual time=24.281..24.288 rows=51 loops=1)
+   Buffers: shared hit=2566
+   ->  Sort  (cost=3832.66..3832.91 rows=100 width=132) (actual time=24.280..24.284 rows=51 loops=1)
+         Sort Key: p."createdAt" DESC, p.id DESC
+         Sort Method: quicksort  Memory: 38kB
+         Buffers: shared hit=2566
+         ->  Hash Join  (cost=4.72..3829.34 rows=100 width=132) (actual time=1.377..24.142 rows=100 loops=1)
+               Hash Cond: (p."authorId" = "Follow"."followingId")
+               Buffers: shared hit=2566
+               ->  Seq Scan on "Post" p  (cost=0.00..3562.00 rows=100000 width=132) (actual time=1.098..16.951 rows=100000 loops=1)
+                     Buffers: shared hit=2562
+               ->  Hash  (cost=4.59..4.59 rows=10 width=9) (actual time=0.110..0.111 rows=10 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=4
+                     ->  Index Only Scan using "Follow_pkey" on "Follow"  (cost=0.42..4.59 rows=10 width=9) (actual time=0.100..0.102 rows=10 loops=1)
+                           Index Cond: ("followerId" = 'user_1'::text)
+                           Heap Fetches: 0
+                           Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=32
+ Planning Time: 1.476 ms
+ Execution Time: 24.357 ms
+(22 rows)
+
+Public profile counts
+                                                                       QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using "User_pkey" on "User" u  (cost=0.29..5811.01 rows=1 width=101) (actual time=61.512..61.515 rows=1 loops=1)
+   Index Cond: (id = 'user_1'::text)
+   Buffers: shared hit=3305
+   SubPlan 1
+     ->  Aggregate  (cost=3812.03..3812.04 rows=1 width=4) (actual time=14.514..14.515 rows=1 loops=1)
+           Buffers: shared hit=2562
+           ->  Seq Scan on "Post"  (cost=0.00..3812.00 rows=10 width=0) (actual time=2.185..14.486 rows=10 loops=1)
+                 Filter: ("authorId" = u.id)
+                 Rows Removed by Filter: 99990
+                 Buffers: shared hit=2562
+   SubPlan 2
+     ->  Aggregate  (cost=1986.03..1986.04 rows=1 width=4) (actual time=46.859..46.859 rows=1 loops=1)
+           Buffers: shared hit=736
+           ->  Seq Scan on "Follow"  (cost=0.00..1986.00 rows=10 width=0) (actual time=0.932..46.785 rows=10 loops=1)
+                 Filter: ("followingId" = u.id)
+                 Rows Removed by Filter: 99990
+                 Buffers: shared hit=736
+   SubPlan 3
+     ->  Aggregate  (cost=4.62..4.63 rows=1 width=4) (actual time=0.075..0.075 rows=1 loops=1)
+           Buffers: shared hit=4
+           ->  Index Only Scan using "Follow_pkey" on "Follow" "Follow_1"  (cost=0.42..4.59 rows=10 width=0) (actual time=0.070..0.071 rows=10 loops=1)
+                 Index Cond: ("followerId" = u.id)
+                 Heap Fetches: 0
+                 Buffers: shared hit=4
+ Planning Time: 0.094 ms
+ Execution Time: 61.623 ms
+(26 rows)

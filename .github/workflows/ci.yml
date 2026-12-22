@@ -1,0 +1,57 @@
+name: Verify FLsocial
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm run setup
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Start isolated PostgreSQL, Redis and MinIO and deploy migrations
+        run: npm run test:infra
+      - name: Rehearse the upgrade from a populated v1 database
+        run: npm run test:migration
+      - name: Unit, integration, concurrency, worker and Socket.IO tests
+        run: npm test
+      - name: Check the committed API document
+        run: npm run api:export && git diff --exit-code docs/openapi.json
+      - name: Install Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: npm run e2e
+      - name: Build both images and check the public entry point
+        run: |
+          docker compose up --build -d
+          curl --retry 10 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8080/ >/dev/null
+          curl -fsS http://127.0.0.1:8080/api/v1/posts | node -e 'const {items}=JSON.parse(require("fs").readFileSync(0)); if(!items.length) process.exit(1)'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            backend/coverage/
+            frontend/test-results/
+          if-no-files-found: ignore
+      - if: always()
+        run: |
+          docker compose stop
+          docker compose -f compose.test.yaml stop

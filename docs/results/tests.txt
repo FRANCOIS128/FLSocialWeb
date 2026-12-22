@@ -1,0 +1,65 @@
+RUN  v4.0.18 ./backend
+      Coverage enabled with v8
+
+ ✓ tests/media.test.ts (5 tests) 5754ms
+   ✓ publishes only attached derivatives, checks ownership and collects deleted post files  419ms
+   ✓ retries a missing source, accepts only one concurrent attachment and ignores a replay  1452ms
+   ✓ reports failure after retries and retains the failed job for inspection  3343ms
+ ✓ tests/live.test.ts (5 tests) 2040ms
+   ✓ refuses invalid credentials and origins, disconnects all devices sharing a revoked session  422ms
+   ✓ persists a single conversation and one message for concurrent retries, with member-only access  554ms
+   ✓ orders simultaneous sends by server time and rejects unknown read markers  360ms
+   ✓ delivers private updates, restores missed history in order after reconnect and acknowledges a prefix  494ms
+ ✓ tests/social.test.ts (4 tests) 1179ms
+   ✓ protects posts and replies, validates parents and keeps surviving replies when a comment is removed  451ms
+   ✓ handles concurrent likes, follows and bookmarks with one edge and one notification per change  475ms
+ ✓ tests/auth.test.ts (5 tests) 779ms
+ ✓ tests/unit.test.ts (3 tests) 7ms
+ ✓ tests/cache.test.ts (2 tests) 87ms
+ ✓ tests/contract.test.ts (1 test) 33ms
+
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+   Start at  00:43:09
+   Duration  16.75s (transform 304ms, setup 0ms, import 5.45s, tests 9.88s, environment 1ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |      87 |    80.33 |   86.87 |   88.55 |
+ src               |   79.02 |    72.78 |    75.4 |   80.22 |
+  app.ts           |   88.88 |       75 |      75 |   91.17 | 59,64,74
+  auth.ts          |   97.97 |    86.11 |     100 |   98.86 | 150
+  cache.ts         |   86.84 |       80 |      80 |   94.11 | 42,58
+  config.ts        |   80.95 |    41.66 |   83.33 |    87.5 | 42,55
+  db.ts            |     100 |      100 |     100 |     100 |
+  http.ts          |      90 |    82.14 |     100 |   89.58 | 59-60,80-81,87
+  openapi.ts       |     100 |      100 |     100 |     100 |
+  seed.ts          |       0 |        0 |       0 |       0 | 5-90
+  server.ts        |       0 |        0 |       0 |       0 | 9-25
+  worker.ts        |       0 |        0 |       0 |       0 | 8-29
+ src/live          |   98.36 |     90.9 |   96.77 |     100 |
+  conversations.ts |     100 |      100 |     100 |     100 |
+  index.ts         |     100 |     87.5 |     100 |     100 | 36-43,103
+  socket.ts        |   93.33 |       75 |    92.3 |     100 | 20
+ src/media         |   84.93 |    73.97 |   84.84 |   89.25 |
+  index.ts         |   88.88 |    86.48 |    90.9 |   88.23 | 47-48,57-62,85
+  processor.ts     |      88 |    86.36 |      80 |   92.85 | 34,60-67
+  queue.ts         |   86.66 |      100 |   66.66 |     100 |
+  storage.ts       |   61.11 |     8.33 |     100 |   73.33 | 22-27
+ src/social        |   98.83 |    95.06 |     100 |   99.36 |
+  comments.ts      |     100 |    83.33 |     100 |     100 | 48
+  feed.ts          |     100 |      100 |     100 |     100 |
+  posts.ts         |   98.27 |    88.88 |     100 |   98.18 | 42
+  users.ts         |      98 |    96.15 |     100 |     100 | 52
+-------------------|---------|----------|---------|---------|-------------------
+
+Running 3 tests using 1 worker
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/feed.spec.ts:4:1 › guest pagination is stable across a concurrent insert and writes require sign-in (2.1s)
+  ✓  2 tests/session.spec.ts:4:1 › register, reload, revoke a second device and sign out (2.4s)
+  ✓  3 tests/social.spec.ts:14:1 › publishing, follows, replies, live messages and moderation on two devices (11.4s)
+
+  3 passed (25.2s)

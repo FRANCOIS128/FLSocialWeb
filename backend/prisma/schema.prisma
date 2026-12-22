@@ -8,40 +8,188 @@ datasource db {
 }
 
 model User {
-  id          String   @id @default(cuid())
-  username    String   @unique
-  password    String
-  displayName String
-  avatar      String
-  bio         String?
-  createdAt   DateTime @default(now())
+  id            String               @id @default(cuid())
+  username      String               @unique
+  password      String
+  displayName   String
+  avatar        String
+  bio           String?
+  createdAt     DateTime             @default(now())
+  avatarMediaId String?              @unique
+  avatarMedia   Media?               @relation("Avatar", fields: [avatarMediaId], references: [id], onDelete: SetNull)
+  media         Media[]
+  sessions      Session[]
+  posts         Post[]
+  likes         Like[]
+  bookmarks     Bookmark[]
+  comments      Comment[]
+  followers     Follow[]             @relation("Followers")
+  following     Follow[]             @relation("Following")
+  notifications Notification[]       @relation("Recipient")
+  activities    Notification[]       @relation("Actor")
+  conversations ConversationMember[]
+  messages      Message[]
 
-  posts Post[]
-  likes Like[]
+  @@index([createdAt, id])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  @@index([userId, createdAt, id])
+  @@index([expiresAt])
 }
 
 model Post {
-  id        String   @id @default(cuid())
-  content   String
-  imageUrl  String?
-  createdAt DateTime @default(now())
-
-  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  authorId String
-
-  likes Like[]
+  id            String         @id @default(cuid())
+  content       String
+  imageUrl      String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @default(now()) @updatedAt
+  author        User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId      String
+  mediaId       String?        @unique
+  media         Media?         @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+  likes         Like[]
+  comments      Comment[]
+  bookmarks     Bookmark[]
+  notifications Notification[]
 
   @@index([createdAt])
+  @@index([createdAt, id])
+  @@index([authorId, createdAt, id])
 }
 
 model Like {
-  id     String @id @default(cuid())
-  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
-  postId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId String
-
+  id        String   @id @default(cuid())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
   createdAt DateTime @default(now())
 
   @@unique([postId, userId])
+  @@index([userId, postId])
+}
+
+model Comment {
+  id            String         @id @default(cuid())
+  authorId      String
+  author        User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  postId        String
+  post          Post           @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parentId      String?
+  parent        Comment?       @relation("Replies", fields: [parentId], references: [id], onDelete: SetNull)
+  replies       Comment[]      @relation("Replies")
+  content       String
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @default(now()) @updatedAt
+  notifications Notification[]
+
+  @@index([postId, createdAt, id])
+  @@index([parentId])
+  @@index([authorId])
+}
+
+model Follow {
+  followerId  String
+  followingId String
+  follower    User     @relation("Following", fields: [followerId], references: [id], onDelete: Cascade)
+  following   User     @relation("Followers", fields: [followingId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@id([followerId, followingId])
+  @@index([followingId, followerId])
+}
+
+model Bookmark {
+  userId    String
+  postId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, postId])
+  @@index([postId])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation("Recipient", fields: [userId], references: [id], onDelete: Cascade)
+  actorId   String
+  actor     User      @relation("Actor", fields: [actorId], references: [id], onDelete: Cascade)
+  type      String
+  postId    String?
+  post      Post?     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  commentId String?
+  comment   Comment?  @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt, id])
+  @@index([userId, readAt])
+  @@index([postId])
+  @@index([actorId])
+  @@index([commentId])
+}
+
+model Conversation {
+  id        String               @id @default(cuid())
+  pairKey   String               @unique
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @default(now()) @updatedAt
+  members   ConversationMember[]
+  messages  Message[]
+
+  @@index([updatedAt, id])
+}
+
+model ConversationMember {
+  conversationId String
+  userId         String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  content        String
+  clientId       String
+  readAt         DateTime?
+  createdAt      DateTime     @default(now())
+
+  @@unique([conversationId, senderId, clientId])
+  @@index([conversationId, createdAt, id])
+  @@index([conversationId, readAt])
+  @@index([senderId])
+}
+
+model Media {
+  id         String   @id @default(cuid())
+  ownerId    String
+  owner      User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  post       Post?
+  avatarUser User?    @relation("Avatar")
+  mime       String
+  status     String   @default("PENDING")
+  error      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@index([status, updatedAt])
+  @@index([ownerId])
 }

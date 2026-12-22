@@ -1,0 +1,4 @@
+calls	total_ms	avg_ms	rows	statement
+7005	969.394	0.138	357255	SELECT "public"."Comment"."id", "public"."Comment"."postId", "public"."Comment"."parentId", "public"."Comment"."content", "public"."Comment"."createdAt", "public"."Comment"."authorId" FROM "public"."Comment" WHERE "public"."Comment"."postId" = $1 ORDER BY "public"."Comment"."createdAt" DESC, "public"."Comment"."id" DESC LIMIT $2 OFFSET $3
+7005	675.396	0.096	70050	SELECT "public"."User"."id", "public"."User"."username", "public"."User"."displayName", "public"."User"."avatar", "public"."User"."bio" FROM "public"."User" WHERE "public"."User"."id" IN ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) OFFSET $11
+4	0.033	0.008	4	SELECT $1

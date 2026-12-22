@@ -1,0 +1,3 @@
+calls	total_ms	avg_ms	rows	statement
+1	0.184	0.184	1	SELECT u.id,u.username,u."displayName",u.avatar,u.bio, (SELECT count(*)::int FROM "Post" WHERE "authorId"=u.id) AS "postCount", (SELECT count(*)::int FROM "Follow" WHERE "followingId"=u.id) AS "followerCount", (SELECT count(*)::int FROM "Follow" WHERE "followerId"=u.id) AS "followingCount" FROM "User" u WHERE u.id=$1
+1	0.017	0.017	1	SELECT $1

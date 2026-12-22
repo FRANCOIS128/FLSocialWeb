@@ -1,0 +1,9 @@
+calls	total_ms	avg_ms	rows	statement
+5732	858.472	0.150	5732	INSERT INTO "public"."Post" ("id","content","imageUrl","createdAt","updatedAt","authorId") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Post"."id"
+5732	650.643	0.114	5732	SELECT p.id,p.content,p."imageUrl",p."createdAt",p."updatedAt", json_build_object('id',u.id,'username',u.username,'displayName',u."displayName",'avatar',u.avatar,'bio',u.bio) AS author, (SELECT count(*)::int FROM "Like" l WHERE l."postId"=p.id) AS "likeCount", (SELECT count(*)::int FROM "Comment" c WHERE c."postId"=p.id) AS "commentCount", EXISTS(SELECT 1 FROM "Like" WHERE "postId"=p.id AND "userId"=$1) AS "likedByMe", EXISTS(SELECT 1 FROM "Bookmark" WHERE "postId"=p.id AND "userId"=$2) AS "bookmarkedByMe" FROM (SELECT * FROM "Post" WHERE id = $3 ORDER BY "createdAt" DESC,id DESC LIMIT $4) p JOIN "User" u ON u.id=p."authorId" ORDER BY p."createdAt" DESC,p.id DESC
+5732	84.868	0.015	5732	SELECT "public"."Session"."id" FROM "public"."Session" WHERE ("public"."Session"."id" = $1 AND "public"."Session"."userId" = $2 AND "public"."Session"."revokedAt" IS NULL AND "public"."Session"."expiresAt" > $3) LIMIT $4 OFFSET $5
+5732	4.699	0.001	0	BEGIN
+5732	4.675	0.001	0	COMMIT
+1	0.200	0.200	1	INSERT INTO "public"."Session" ("id","userId","tokenHash","createdAt","expiresAt") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."Session"."id", "public"."Session"."userId", "public"."Session"."tokenHash", "public"."Session"."createdAt", "public"."Session"."expiresAt", "public"."Session"."revokedAt"
+1	0.090	0.090	1	SELECT "public"."User"."id", "public"."User"."username", "public"."User"."displayName", "public"."User"."avatar", "public"."User"."bio", "public"."User"."password" FROM "public"."User" WHERE ("public"."User"."username" = $1 AND 1=1) LIMIT $2 OFFSET $3
+5	0.022	0.004	5	SELECT $1
