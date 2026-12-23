@@ -2,7 +2,12 @@ import { io } from 'socket.io-client'
 import { origin, refresh, invalidate } from './api'
 
 export function connectLive(token: string) {
-  const socket = io(origin || window.location.origin, { auth: { token }, withCredentials: true })
+  const socket = io(origin || window.location.origin, {
+    auth: { token },
+    withCredentials: true,
+    // The standalone demo's external rewrite does not accept WebSocket upgrades.
+    ...(import.meta.env.VITE_SPLIT_DEMO === '1' ? { transports: ['polling'] } : {}),
+  })
   // The socket sends invalidations only. A reconnect also covers offline events.
   socket.on('connect', () => void invalidate('unread', 'notifications', 'messages', 'conversations'))
   socket.on('message', () => void invalidate('messages', 'conversations'))
