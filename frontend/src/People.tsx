@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useQuery, useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
-import { z } from 'zod'
+import { z } from './validation'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Search } from 'lucide-react'

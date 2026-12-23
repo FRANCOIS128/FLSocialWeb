@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
+import { z } from './validation'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { authenticate, useAuth } from './api'
 import { preview } from './images'
