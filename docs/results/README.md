@@ -4,9 +4,13 @@
 
 [GitHub Actions run 4](https://github.com/FRANCOIS128/FLSocialWeb/actions/runs/51120095420) passed on Ubuntu for [the demo build](https://github.com/FRANCOIS128/FLSocialWeb/commit/258e0700d5cc3d8adf027d3b8f51f6581e607d6a). It checked lint, types, both builds, migration of a populated test database, 25 backend tests, the API export, three Chromium flows and the Compose entry point. The smoke check retries while nginx starts.
 
-The [public demo](https://flsocial-2-demo.onrender.com/) runs the [disposable image](../../demo/) on Render. Chrome loaded nine sample posts and decoded photos at desktop and mobile widths. Sign-in, the inbox, a secure WebSocket connection, session restoration after reload and sign-out passed against the public URL. The readiness endpoint reported PostgreSQL and Redis ready. Upload and two-user messaging tests ran in isolated environments. No load test was run against the public service.
+The [standalone Vercel frontend](https://flsocial-v2.vercel.app/) was checked in Chrome using the build from `bc0e12b`. At 390 px the page showed seven read-only samples, then switched to nine live posts. The first photo decoded at both 390 and 1366 px without horizontal overflow. The shared account could sign in, open Messages, reload with the session intact and sign out. Socket.IO polling requests succeeded. The two-browser message exchange was tested locally.
+
+The [original all-in-one demo](https://flsocial-2-demo.onrender.com/) runs the [disposable image](../../demo/) on Render. Chrome loaded nine sample posts and decoded photos at desktop and mobile widths. Sign-in, the inbox, a secure WebSocket connection, session restoration after reload and sign-out passed against the public URL. The readiness endpoint reported PostgreSQL and Redis ready. Upload and two-user messaging tests ran in isolated environments. No load test was run against the public service.
 
 ## Local verification
+
+The standalone frontend passed all seven Playwright tests against a disposable local backend through a Vite proxy. The three tests enabled by `TEST_SPLIT_DEMO=1` simulate a delayed or failed readiness check and verify photo previews, retry and form input retention. The other four cover guest pagination, parallel loading, session management and two-device interactions. The table below records the earlier baseline.
 
 Local verification used Node 22.20.0 on an Apple M3 Pro, Docker Desktop with Linux ARM64 containers and the locally installed Chrome browser. No hosted database, production frontend or provider account was involved.
 

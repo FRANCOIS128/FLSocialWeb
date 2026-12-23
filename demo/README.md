@@ -8,6 +8,23 @@ The build also creates WebP previews for the bundled photos and avatars. The fee
 
 Use synthetic data only. The **demo** account with password **SocialDemo27** is shared. Visitors can read its messages, change its profile and end other demo sessions. For a two-person walkthrough, register two sample accounts in separate browser profiles. Do not enter personal data, reuse a real password or upload private photos.
 
+## Standalone demo frontend
+
+Share [flsocial-v2.vercel.app](https://flsocial-v2.vercel.app/). Vercel serves the page and bundled photos while [the Render instance](https://flsocial-2-demo.onrender.com/) wakes up. The seven preview posts come from the synthetic seed. Visitors can open photos and fill in the login form. The app waits for a JSON response with `status: ready` from `/ready` before restoring the session and requesting posts. If the connection fails, visitors can retry.
+
+[The Vercel routes](vercel.json) forward `/ready`, `/api/v1/*` and `/socket.io/` to the same disposable Render instance. They translate the exact public frontend Origin to the Render Origin. Update both origins if the hosts change. Refresh cookies belong to the site where the visitor signs in. This build uses Socket.IO long polling because the external rewrite rejected WebSocket upgrades.
+
+To prepare an update from the repository root, export to a fresh directory and inspect the upload list.
+
+```sh
+site=$(mktemp -d)
+docker build -f demo/Dockerfile --target vercel --build-arg VITE_SPLIT_DEMO=1 \
+  --output "type=local,dest=$site" .
+(cd "$site" && vercel deploy --dry --prod --project flsocial-v2 --scope francois128s-projects)
+```
+
+The export contains `index.html`, `mark.svg`, `assets/`, `images/` and `vercel.json`. Git deployments are disabled for this site. To publish an approved update, repeat the deployment command from that directory without `--dry`. Check the public homepage, sign in, open Messages, reload and sign out. The Render instance and its database are separate from this upload.
+
 ## Try locally
 
 Run from the repository root.

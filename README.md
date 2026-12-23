@@ -4,9 +4,9 @@ A photo and text sharing app built with React, Express and PostgreSQL. Browse a 
 
 [![Verify FLsocial](https://github.com/FRANCOIS128/FLSocialWeb/actions/workflows/ci.yml/badge.svg)](https://github.com/FRANCOIS128/FLSocialWeb/actions/workflows/ci.yml)
 
-**[Open the live demo](https://flsocial-2-demo.onrender.com/)** · [Run locally](#run-locally) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Test results](docs/results/) · [Performance lab](benchmarks/)
+**[Open the live demo](https://flsocial-v2.vercel.app/)** · [Run locally](#run-locally) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Test results](docs/results/) · [Performance lab](benchmarks/)
 
-Browse without an account or [sign in](https://flsocial-2-demo.onrender.com/login) with **demo** / **SocialDemo27**. The free instance can take a minute to wake up. This [shared demo](demo/) resets on restart. Use sample data only.
+Browse without an account or [sign in](https://flsocial-v2.vercel.app/login) with **demo** / **SocialDemo27**. While Render wakes up, you can browse sample posts, open photos or fill in the sign-in form. The feed switches to live data automatically. This [shared demo](demo/) resets on restart. Use sample data only.
 
 ![FLsocial home feed with a photo taken near Mount Fuji, a composer and follow suggestions](docs/screenshots/home.png)
 
