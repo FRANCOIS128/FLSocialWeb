@@ -25,3 +25,8 @@
 9. Both Docker images built. The nginx entry point served the SPA and all 43 Swagger operations. [Hosted CI](https://github.com/FRANCOIS128/FLSocialWeb/actions/runs/51120095420) passed, including a clean Compose build.
 10. Reproduced the full local k6 series with the original archived source, index plans and warm cache probes. See the [comparison](benchmarks/README.md).
 11. [Final verification](docs/results/), [API contract](docs/openapi.json), and [release guide](docs/deployment.md) complete. Source-only archive rebuilt both images after extraction. The [isolated demo](demo/) passed the public browser checks. Production data and the legacy installation remain separate.
+
+## Standalone demo
+
+- [x] Serve the [Vercel frontend](https://flsocial-v2.vercel.app/) while the disposable Render API starts. Confirm sign-in, session restoration, Socket.IO polling and sign-out through the public URL.
+- [x] Include readiness delays, retries and form retention in the [browser checks](docs/testing.md).

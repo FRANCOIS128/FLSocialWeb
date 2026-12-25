@@ -24,4 +24,6 @@ for _ in {1..60}; do
 done
 curl --noproxy '*' -fsS http://127.0.0.1:9090/ready >/dev/null
 kill -0 "$api" "$worker"
-npm run test:e2e
+# Use the same isolated API for both clients, with a fresh Vite process for each.
+VITE_SPLIT_DEMO=0 TEST_SPLIT_DEMO=0 npm run test:e2e
+VITE_SPLIT_DEMO=1 TEST_SPLIT_DEMO=1 npm --prefix frontend run test:e2e -- tests/split-demo.spec.ts

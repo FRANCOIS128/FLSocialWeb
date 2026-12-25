@@ -86,7 +86,7 @@ npm test
 npm run e2e
 ```
 
-The [local run](docs/results/) passed 25 Vitest and Supertest checks with 88.55% backend line coverage and three Playwright flows. [GitHub Actions](https://github.com/FRANCOIS128/FLSocialWeb/actions/workflows/ci.yml) repeats the checks, builds the containers and verifies the public entry point. To reproduce the benchmark with the original Git history and pnpm available, see the [lab instructions](benchmarks/README.md#reproduce).
+The [local checks](docs/results/) passed 25 Vitest and Supertest tests with 88.55% backend line coverage. Seven Playwright tests cover the app and the standalone demo, including session recovery, two-device messaging and startup delays. [GitHub Actions](https://github.com/FRANCOIS128/FLSocialWeb/actions/workflows/ci.yml) repeats the checks, builds the containers and verifies the public entry point. To reproduce the benchmark with the original Git history and pnpm available, see the [lab instructions](benchmarks/README.md#reproduce).
 
 ## Operating limits
 
